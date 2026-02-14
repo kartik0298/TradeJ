@@ -1,41 +1,21 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js';
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  enableIndexedDbPersistence,
-  serverTimestamp
-} from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js';
-import {
-  getAuth,
-  setPersistence,
-  browserLocalPersistence,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  signOut
-} from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js';
+ // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: 'REPLACE_ME',
-  authDomain: 'REPLACE_ME',
-  projectId: 'REPLACE_ME',
-  storageBucket: 'REPLACE_ME',
-  messagingSenderId: 'REPLACE_ME',
-  appId: 'REPLACE_ME'
+  apiKey: "AIzaSyCty9xHBllZg9rCdPbYBUttZj-FlUd3cHY",
+  authDomain: "kb-trade-journal.firebaseapp.com",
+  projectId: "kb-trade-journal",
+  storageBucket: "kb-trade-journal.firebasestorage.app",
+  messagingSenderId: "935831560899",
+  appId: "1:935831560899:web:397f21622b4bd0dd26f876",
+  measurementId: "G-KPYCMB4RXT"
 };
 
-const configured = !Object.values(firebaseConfig).includes('REPLACE_ME');
-let app, db, auth;
-if (configured) {
-  app = initializeApp(firebaseConfig);
-  db = getFirestore(app);
-  auth = getAuth(app);
-  enableIndexedDbPersistence(db).catch(() => {});
-  setPersistence(auth, browserLocalPersistence);
-}
-
-export { doc, getDoc, setDoc, serverTimestamp, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut };
-export const firebaseReady = configured;
-export { db, auth };
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
